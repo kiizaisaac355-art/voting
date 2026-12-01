@@ -9,22 +9,20 @@
 <div class="card timer" id="timer">Loading live data...</div>
 <div class="topbar"><input id="search" placeholder="🔍 Search nominee..." oninput="render()" style="flex:1"><button onclick="openModal('voterModal')">👤 My Account</button><button onclick="openModal('adminModal')">⚙️ Admin</button><button class="gold" onclick="openModal('paidModal')">💰 Buy Votes</button></div>
 <div id="winnerBox"></div><div id="seasonBar"></div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
-<div class="card"><h3>📋 How It Works</h3><p class="mut">✅ Votes stored in Firebase - Everyone sees SAME numbers live. ✅ Phone verified. ✅ Server counts votes. ✅ Results hidden until close. ✅ Receipt for every vote.</p><p><small>Season: <span id="seasonTxt"></span> • Total Voters: <span id="totalVoters"></span> • Total Votes: <span id="totalVotes"></span></small></p></div>
-<div style="text-align:center;padding:20px;font-size:12px;color:#3A4A5A"><a href="#" onclick="alert('Terms: One phone = one free vote per category. Paid votes are non-refundable. Votes are final. Ruborogota can disqualify fraudulent votes.')" style="color:#3A4A5A">Terms</a> | <a href="#" onclick="alert('Privacy: We collect Name + Phone only to prevent double voting. We never share your phone.')" style="color:#3A4A5A">Privacy</a> | <a href="#" onclick="alert('Refund: Paid votes non-refundable once counted, unless duplicate payment. Contact Admin with receipt.')" style="color:#3A4A5A">Refund Policy</a><p>© 2026 Ruborogota Awards • A 3WKI Film Production</p></div>
+<div class="card"><h3>📋 How It Works</h3><p class="mut">✅ Votes stored in Firebase - Everyone sees SAME numbers live. ✅ One Phone = One Free Vote Per Category. ✅ Server counts votes. ✅ Results hidden until close. ✅ Receipt for every vote.</p><p><small>Season: <span id="seasonTxt"></span> • Total Voters: <span id="totalVoters"></span> • Total Votes: <span id="totalVotes"></span></small></p></div>
+<div style="text-align:center;padding:20px;font-size:16px;color:#3A4A5A"><a href="#" onclick="alert('Terms: One phone = one free vote per category. Paid votes are non-refundable. Votes are final. Ruborogota can disqualify fraudulent votes.')" style="color:#0057B8">Terms</a> | <a href="#" onclick="alert('Privacy: We collect Name + Phone only to prevent double voting. We never share your phone.')" style="color:#0057B8">Privacy</a> | <a href="#" onclick="alert('Refund: Paid votes non-refundable once counted, unless duplicate payment. Contact Admin with receipt.')" style="color:#0057B8">Refund Policy</a><p>© 2026 Ruborogota Awards • A 3WKI Film Production</p></div>
 </div>
 
-<div class="modal" id="voterModal"><div class="box"><h2>👤 Voter Login</h2><p class="mut">We send a real SMS code to your phone.</p><label>Full Name</label><input id="vName" placeholder="Kiiza Isaac"><label>Phone (07...)</label><input id="vPhone" placeholder="0771234567"><div id="recaptcha-container" style="margin:10px 0"></div><button onclick="sendOTP()">Send OTP SMS</button><div id="otpBox" style="display:none"><label>Enter OTP from SMS</label><input id="vOTP" placeholder="123456"><button class="green" onclick="verifyOTP()">Verify & Login</button></div><p id="voterStatus"></p><button class="dark" onclick="closeModal('voterModal')">Close</button></div></div>
+<div class="modal" id="voterModal"><div class="box"><h2>👤 Voter Login - NO OTP</h2><p class="mut">No SMS. No Robot Check. No Billing. Just enter Name + Phone and vote instantly!</p><label>Full Name</label><input id="vName" placeholder="Kiiza Isaac"><label>Phone (07...)</label><input id="vPhone" placeholder="0744211364"><button class="green" onclick="simpleLogin()">✅ LOGIN & START VOTING</button><p id="voterStatus"></p><button class="dark" onclick="closeModal('voterModal')">Close</button></div></div>
 <div class="modal" id="profileModal"><div class="box" id="profileContent"></div></div>
-<div class="modal" id="paidModal"><div class="box"><h2>💰 Buy Extra Votes</h2><p class="mut">Pay to MoMo: <b>077XXXXXXX - RUBOROGOTA</b> (Change to your number)</p><label>Nominee</label><select id="paidNom"></select><label>Bundle</label><select id="paidBundle"><option value="10|1000">10 Votes - 1,000 UGX</option><option value="50|5000">50 Votes - 5,000 UGX</option><option value="100|10000">100 Votes - 10,000 UGX</option><option value="500|45000">500 Votes - 45,000 UGX</option></select><label>Your Phone</label><input id="paidPhone" placeholder="077..."><label>MoMo Tx ID</label><input id="paidTx" placeholder="MP..."><button class="gold" onclick="buyVotes()">I Have Paid - Add Votes</button><button class="dark" onclick="closeModal('paidModal')">Close</button></div></div>
+<div class="modal" id="paidModal"><div class="box"><h2>💰 Buy Extra Votes</h2><p class="mut">Pay to MoMo: <b>0744211364 - KIIZA ISAAC</b></p><label>Nominee</label><select id="paidNom"></select><label>Bundle</label><select id="paidBundle"><option value="10|1000">10 Votes - 1,000 UGX</option><option value="50|5000">50 Votes - 5,000 UGX</option><option value="100|10000">100 Votes - 10,000 UGX</option><option value="500|45000">500 Votes - 45,000 UGX</option></select><label>Your Phone</label><input id="paidPhone" placeholder="077..."><label>MoMo Tx ID</label><input id="paidTx" placeholder="MP..."><button class="gold" onclick="buyVotes()">I Have Paid - Add Votes</button><button class="dark" onclick="closeModal('paidModal')">Close</button></div></div>
 <div class="modal" id="adminModal"><div class="box"><h2>⚙️ Admin - Firebase Login</h2><div id="adminLogin"><label>Admin Email</label><input id="aEmail" placeholder="admin@ruborogota.com"><label>Password</label><input id="aPass" type="password" placeholder="Your Firebase password"><button onclick="adminLogin()">Login</button><p><small>Create this user in Firebase > Authentication > Add User</small></p></div><div id="adminPanel" style="display:none"><label>Season</label><input id="seasonName"><label>Opens</label><input id="openTime" type="datetime-local"><label>Closes</label><input id="closeTime" type="datetime-local"><label><input type="checkbox" id="hideResults" checked style="width:auto"> Hide Results While Voting</label><button class="gold" onclick="saveSettings()">Save Settings</button><hr><h3>Add Category</h3><input id="newCat" placeholder="Best Musician"><button onclick="addCategory()">+ Add Category</button><h3>Add / Edit Nominee</h3><input id="nomId" type="hidden"><input id="nomName" placeholder="Nominee Name"><select id="nomCat"></select><textarea id="nomBio" placeholder="Bio"></textarea><input id="nomWork" placeholder="Song / Film"><input id="nomVideo" placeholder="YouTube Link"><label>Photo Upload</label><input id="nomPhoto" type="file" accept="image/*"><button onclick="saveNominee()">Save Nominee</button><h3>All Nominees</h3><div id="adminNomList"></div><h3>📊 Live Results (Admin Only)</h3><div id="adminResults"></div><button onclick="exportCSV('results')">⬇️ Export Results CSV</button><button onclick="exportCSV('voters')">⬇️ Export Voter Log CSV</button><h3>📜 Voter Log</h3><div id="voterLog" style="max-height:250px;overflow:auto"></div><button class="dark" onclick="adminLogout()">Logout</button></div><button class="dark" onclick="closeModal('adminModal')">Close</button></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, query, where, getDocs, onSnapshot, runTransaction, increment, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAuth, signInWithEmailAndPassword, signOut, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-
-// ===== YOUR REAL FIREBASE CONFIG - voting-system-45287 =====
 const firebaseConfig = {
   apiKey: "AIzaSyBovuSw-hyP17R8Rw45UUDehEZzqsotwr0",
   authDomain: "voting-system-45287.firebaseapp.com",
@@ -34,53 +32,46 @@ const firebaseConfig = {
   appId: "1:625076195481:web:0a0402068646dedbb42808",
   measurementId: "G-J4ZTYNTZXP"
 };
-// ============================================================
 const app = initializeApp(firebaseConfig);
 try{ getAnalytics(app); }catch(e){}
 const db = getFirestore(app);
 const auth = getAuth(app);
-
 let SETTINGS={season:"Season 1 - Ruborogota Awards 2026",open:new Date().toISOString().slice(0,16),close:new Date(Date.now()+7*864e5).toISOString().slice(0,16),hideResults:true};
 let CATS=["Best Musician","Best Film Star"], NOMINEES=[], VOTES=[], VOTERS=[];
-let me=JSON.parse(localStorage.getItem('rubo_me')||'null'), activeCat=null, tempPhoto="", confirmationResult=null, recaptchaVerifier=null;
+let me=JSON.parse(localStorage.getItem('rubo_me')||'null'), activeCat=null, tempPhoto="";
 window.openModal=id=>{document.getElementById(id).classList.add('open'); if(id==='adminModal') refreshAdmin(); if(id==='paidModal') fillPaid();};
 window.closeModal=id=>document.getElementById(id).classList.remove('open');
 window.isOpen=()=>{let n=new Date(); return n>=new Date(SETTINGS.open)&&n<=new Date(SETTINGS.close);};
 window.isClosed=()=>new Date()>new Date(SETTINGS.close);
-
 onSnapshot(doc(db,"settings","main"), async s=>{ if(s.exists()) SETTINGS=s.data(); else await setDoc(doc(db,"settings","main"), SETTINGS); render(); });
 onSnapshot(collection(db,"categories"), s=>{ CATS=s.docs.map(d=>d.data().name); if(!CATS.length) CATS=["Best Musician","Best Film Star"]; render(); });
 onSnapshot(collection(db,"nominees"), s=>{ NOMINEES=s.docs.map(d=>({id:d.id,...d.data()})); render(); });
 onSnapshot(collection(db,"votes"), s=>{ VOTES=s.docs.map(d=>d.data()); render(); });
 onSnapshot(collection(db,"voters"), s=>{ VOTERS=s.docs.map(d=>d.data()); render(); });
-document.getElementById('conn').innerHTML='<span class="live">● LIVE</span> Connected to voting-system-45287 - All votes shared!';
-
-// REAL OTP - Firebase Phone Auth
-window.sendOTP=async()=>{
-  let name=document.getElementById('vName').value.trim(); let phone=document.getElementById('vPhone').value.trim();
-  if(!name||phone.length<10) return alert("Enter name + correct phone");
+document.getElementById('conn').innerHTML='<span class="live">● LIVE</span> Connected - NO OTP NEEDED!';
+// FIXED LOGIN - NO SMS, NO ROBOT, NO BILLING
+window.simpleLogin=async()=>{
+  let name=document.getElementById('vName').value.trim();
+  let phone=document.getElementById('vPhone').value.trim().replace(/\s/g,"");
+  if(!name||phone.length<10) return alert("Enter name + correct phone e.g. 0744211364");
   if(phone.startsWith('0')) phone='+256'+phone.slice(1);
-  me={name,phone,verified:false}; localStorage.setItem('rubo_me',JSON.stringify(me));
+  if(phone.startsWith('+')) phone=phone;
+  me={name,phone,verified:true,uid:'phone_'+phone};
+  localStorage.setItem('rubo_me',JSON.stringify(me));
   try{
-    if(!recaptchaVerifier) recaptchaVerifier=new RecaptchaVerifier(auth,'recaptcha-container',{size:'normal'});
-    confirmationResult=await signInWithPhoneNumber(auth,phone,recaptchaVerifier);
-    document.getElementById('otpBox').style.display='block'; alert("✅ Real SMS OTP sent to "+phone);
-  }catch(e){ alert("OTP Failed: "+e.message+" - Check: Firebase > Authentication > Phone is Enabled + Your Vercel domain is in Authorized Domains"); }
-};
-window.verifyOTP=async()=>{
-  let code=document.getElementById('vOTP').value.trim();
-  try{
-    let result=await confirmationResult.confirm(code);
-    me.verified=true; me.uid=result.user.uid; localStorage.setItem('rubo_me',JSON.stringify(me));
     let q=await getDocs(query(collection(db,"voters"),where("phone","==",me.phone)));
     if(q.empty) await addDoc(collection(db,"voters"),{...me,joined:new Date().toISOString()});
-    document.getElementById('voterStatus').innerHTML="✅ Verified "+me.name; render(); alert("Welcome "+me.name+"! You can now vote."); closeModal('voterModal');
-  }catch(e){ alert("Wrong OTP: "+e.message); }
+  }catch(e){}
+  document.getElementById('voterStatus').innerHTML="✅ Logged in as "+me.name;
+  render(); alert("Welcome "+me.name+"! You can now vote - NO OTP NEEDED!");
+  closeModal('voterModal');
 };
-
+// Keep old function names so nothing breaks if called
+window.sendOTP=()=>{ alert("OTP REMOVED - Just click LOGIN & START VOTING"); };
+window.verifyOTP=()=>{ alert("OTP REMOVED - Just click LOGIN & START VOTING"); };
 window.vote=async(id,cat)=>{
   if(!window.isOpen()) return alert("Voting not open!");
-  if(!me||!me.verified) return alert("Register & Verify first - Click My Account");
+  if(!me||!me.verified) return alert("Login first - Click My Account");
   let key=cat+"_"+me.phone;
   let existing=VOTES.find(v=>v.key===key&&v.type==='FREE'); if(existing) return alert("You already used FREE vote in "+cat);
   if(!confirm("Confirm FREE vote? Cannot change.")) return;
@@ -94,15 +85,15 @@ window.vote=async(id,cat)=>{
 };
 window.buyVotes=async()=>{ let nid=document.getElementById('paidNom').value; let [v,amt]=document.getElementById('paidBundle').value.split('|'); let ph=document.getElementById('paidPhone').value.trim(), tx=document.getElementById('paidTx').value.trim(); if(!ph||!tx) return alert("Enter phone + Tx ID"); let n=NOMINEES.find(x=>x.id===nid); let receiptNo="RBG-PAID-"+Date.now().toString().slice(-8); await runTransaction(db, async(t)=>{ t.update(doc(db,"nominees",nid),{votes:increment(+v),paidVotes:increment(+v)}); }); await addDoc(collection(db,"votes"),{key:'PAID_'+Date.now(),type:'PAID',voter:ph,phone:ph,cat:n.cat,nominee:n.name,at:new Date().toISOString(),votes:+v,tx,receiptNo}); alert("✅ "+v+" votes added to "+n.name+"!\nReceipt: "+receiptNo+"\nAdmin will verify Tx "+tx); closeModal('paidModal'); };
 window.fillPaid=()=>document.getElementById('paidNom').innerHTML=NOMINEES.map(n=>`<option value="${n.id}">${n.name} - ${n.cat}</option>`).join('');
-window.openProfile=id=>{ let n=NOMINEES.find(x=>x.id===id); let show=window.isClosed()||!SETTINGS.hideResults; document.getElementById('profileContent').innerHTML=`<img src="${n.img}" style="width:100%;height:260px;object-fit:cover;border-radius:12px"><h2>${n.name}</h2><span class="badge">${n.cat}</span><p>${n.bio||''}</p><p><b>Work:</b> ${n.work||'-'}</p>${n.video?`<a href="${n.video}" target="_blank" style="color:#ffaa00">▶ Watch Video</a>`:''}<p>Votes: <b>${show?n.votes||0:'Hidden until close 🔒'}</b></p><button onclick="vote('${n.id}','${n.cat}');closeModal('profileModal')">VOTE FOR ${n.name.toUpperCase()}</button><button class="green" onclick="shareNom('${n.id}')">Share WhatsApp</button><button class="dark" onclick="closeModal('profileModal')">Close</button>`; openModal('profileModal'); };
+window.openProfile=id=>{ let n=NOMINEES.find(x=>x.id===id); let show=window.isClosed()||!SETTINGS.hideResults; document.getElementById('profileContent').innerHTML=`<img src="${n.img}" style="width:100%;height:260px;object-fit:cover;border-radius:12px"><h2>${n.name}</h2><span class="badge">${n.cat}</span><p>${n.bio||''}</p><p><b>Work:</b> ${n.work||'-'}</p>${n.video?`<a href="${n.video}" target="_blank" style="color:#E31E24">▶ Watch Video</a>`:''}<p>Votes: <b>${show?n.votes||0:'Hidden until close 🔒'}</b></p><button onclick="vote('${n.id}','${n.cat}');closeModal('profileModal')">VOTE FOR ${n.name.toUpperCase()}</button><button class="green" onclick="shareNom('${n.id}')">Share WhatsApp</button><button class="dark" onclick="closeModal('profileModal')">Close</button>`; openModal('profileModal'); };
 window.shareNom=id=>{ let n=NOMINEES.find(x=>x.id===id); window.open('https://wa.me/?text='+encodeURIComponent(`🏆 Vote for ${n.name} in ${n.cat} - RUBOROGOTA Awards! ${location.href}`)); };
 window.adminLogin=async()=>{ try{ await signInWithEmailAndPassword(auth, document.getElementById('aEmail').value, document.getElementById('aPass').value); document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').style.display='block'; refreshAdmin(); }catch(e){ alert("Login failed: "+e.message+" - Create user in Firebase > Authentication > Add User"); } };
 window.adminLogout=async()=>{ await signOut(auth); document.getElementById('adminLogin').style.display='block'; document.getElementById('adminPanel').style.display='none'; };
-window.refreshAdmin=()=>{ document.getElementById('seasonName').value=SETTINGS.season; document.getElementById('openTime').value=SETTINGS.open; document.getElementById('closeTime').value=SETTINGS.close; document.getElementById('hideResults').checked=SETTINGS.hideResults; document.getElementById('nomCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join(''); document.getElementById('adminNomList').innerHTML=NOMINEES.map(n=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333"><span>${n.name} - ${n.cat} - ${n.votes||0}</span><span><button style="width:auto;padding:6px 10px" onclick="editNom('${n.id}')">Edit</button> <button style="width:auto;padding:6px 10px;background:#900" onclick="delNom('${n.id}')">Del</button></span></div>`).join(''); document.getElementById('adminResults').innerHTML=CATS.map(c=>{let l=NOMINEES.filter(n=>n.cat===c).sort((a,b)=>(b.votes||0)-(a.votes||0)); return `<b>${c}</b><br>`+l.map((n,i)=>`${i+1}. ${n.name} - ${n.votes||0} (Free:${n.freeVotes||0} Paid:${n.paidVotes||0})`).join('<br>')+'<br><br>';}).join(''); document.getElementById('voterLog').innerHTML=VOTES.slice(-50).reverse().map(v=>`<div style="border-bottom:1px solid #222;padding:5px 0">${v.at?.slice(0,19)} | ${v.voter} (${v.phone}) | ${v.type} | ${v.cat} -> ${v.nominee} (+${v.votes}) | Receipt:${v.receiptNo||''} Tx:${v.tx}</div>`).join('')||'No votes'; };
+window.refreshAdmin=()=>{ document.getElementById('seasonName').value=SETTINGS.season; document.getElementById('openTime').value=SETTINGS.open; document.getElementById('closeTime').value=SETTINGS.close; document.getElementById('hideResults').checked=SETTINGS.hideResults; document.getElementById('nomCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join(''); document.getElementById('adminNomList').innerHTML=NOMINEES.map(n=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid #FFC400"><span>${n.name} - ${n.cat} - ${n.votes||0}</span><span><button style="width:auto;padding:6px 10px" onclick="editNom('${n.id}')">Edit</button> <button style="width:auto;padding:6px 10px;background:#E31E24" onclick="delNom('${n.id}')">Del</button></span></div>`).join(''); document.getElementById('adminResults').innerHTML=CATS.map(c=>{let l=NOMINEES.filter(n=>n.cat===c).sort((a,b)=>(b.votes||0)-(a.votes||0)); return `<b>${c}</b><br>`+l.map((n,i)=>`${i+1}. ${n.name} - ${n.votes||0} (Free:${n.freeVotes||0} Paid:${n.paidVotes||0})`).join('<br>')+'<br><br>';}).join(''); document.getElementById('voterLog').innerHTML=VOTES.slice(-50).reverse().map(v=>`<div style="border-bottom:1px solid #FFC400;padding:5px 0">${v.at?.slice(0,19)} | ${v.voter} (${v.phone}) | ${v.type} | ${v.cat} -> ${v.nominee} (+${v.votes}) | Receipt:${v.receiptNo||''} Tx:${v.tx}</div>`).join('')||'No votes'; };
 window.saveSettings=async()=>{ SETTINGS={season:document.getElementById('seasonName').value,open:document.getElementById('openTime').value,close:document.getElementById('closeTime').value,hideResults:document.getElementById('hideResults').checked}; await setDoc(doc(db,"settings","main"),SETTINGS); alert("Saved to Firebase!"); };
 window.addCategory=async()=>{ let c=document.getElementById('newCat').value.trim(); if(!c) return alert("Enter category"); await addDoc(collection(db,"categories"),{name:c}); alert("Category Added!"); };
 document.getElementById('nomPhoto').addEventListener('change',e=>{ let r=new FileReader(); r.onload=()=>tempPhoto=r.result; r.readAsDataURL(e.target.files[0]); });
-window.saveNominee=async()=>{ let id=document.getElementById('nomId').value; let obj={name:document.getElementById('nomName').value.trim(),cat:document.getElementById('nomCat').value,bio:document.getElementById('nomBio').value,work:document.getElementById('nomWork').value,video:document.getElementById('nomVideo').value}; if(!obj.name) return alert("Enter name"); if(id){ let up={...obj}; if(tempPhoto) up.img=tempPhoto; await updateDoc(doc(db,"nominees",id),up); } else await addDoc(collection(db,"nominees"),{...obj,img:tempPhoto||'https://via.placeholder.com/400x400/333/fff?text='+encodeURIComponent(obj.name),votes:0,freeVotes:0,paidVotes:0,firstAt:null}); tempPhoto=""; document.getElementById('nomId').value=""; alert("Saved to Firebase!"); };
+window.saveNominee=async()=>{ let id=document.getElementById('nomId').value; let obj={name:document.getElementById('nomName').value.trim(),cat:document.getElementById('nomCat').value,bio:document.getElementById('nomBio').value,work:document.getElementById('nomWork').value,video:document.getElementById('nomVideo').value}; if(!obj.name) return alert("Enter name"); if(id){ let up={...obj}; if(tempPhoto) up.img=tempPhoto; await updateDoc(doc(db,"nominees",id),up); } else await addDoc(collection(db,"nominees"),{...obj,img:tempPhoto||'https://via.placeholder.com/400x400/0057B8/fff?text='+encodeURIComponent(obj.name),votes:0,freeVotes:0,paidVotes:0,firstAt:null}); tempPhoto=""; document.getElementById('nomId').value=""; alert("Saved to Firebase!"); };
 window.editNom=id=>{ let n=NOMINEES.find(x=>x.id===id); document.getElementById('nomId').value=n.id; document.getElementById('nomName').value=n.name; document.getElementById('nomCat').value=n.cat; document.getElementById('nomBio').value=n.bio; document.getElementById('nomWork').value=n.work; document.getElementById('nomVideo').value=n.video; alert("Edit then Save"); };
 window.delNom=async id=>{ if(!confirm("Delete?")) return; await deleteDoc(doc(db,"nominees",id)); };
 window.exportCSV=type=>{ let rows=[]; if(type==='results'){ rows=[['Season','Category','Nominee','Total','Free','Paid']]; NOMINEES.forEach(n=>rows.push([SETTINGS.season,n.cat,n.name,n.votes||0,n.freeVotes||0,n.paidVotes||0])); } else { rows=[['Time','Voter','Phone','Type','Category','Nominee','Votes','Tx','Receipt']]; VOTES.forEach(v=>rows.push([v.at,v.voter,v.phone,v.type,v.cat,v.nominee,v.votes,v.tx,v.receiptNo||''])); } let csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ruborogota_'+type+'.csv'; a.click(); };
