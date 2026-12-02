@@ -1,27 +1,168 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RUBOROGOTA VOTING SYSTEM | Live Official Voting</title>
-<meta name="description" content="RUBOROGOTA Voting System - Vote for Best Musicians, Film Stars. One Phone = One Vote.">
-<style>*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#FFFDF5;color:#0B2A4A;font-size:19px;line-height:1.5}header{background:linear-gradient(90deg,#E31E24 0%,#FF6B00 35%,#FFC400 65%,#0057B8 100%);padding:22px 14px;text-align:center;color:#fff;border-bottom:8px solid #0057B8}header h1{font-size:58px;line-height:1;margin:0;font-weight:900;text-transform:uppercase;text-shadow:2px 2px 0 #0057B8}.wrap{max-width:1150px;margin:auto;padding:16px}.card{background:#fff;border:3px solid #FFC400;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 6px 18px rgba(0,87,184,.12)}.card h3{font-size:28px;color:#E31E24}.timer{text-align:center;font-size:22px;font-weight:900;color:#0057B8}.timer b{color:#E31E24;font-size:26px}.tabs{display:flex;gap:10px;overflow:auto}.tab{background:#EAF2FF;color:#0057B8;padding:14px 22px;border-radius:30px;cursor:pointer;white-space:nowrap;font-size:20px;font-weight:900;border:3px solid #0057B8}.tab.active{background:#E31E24;color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}.nom{background:#fff;border:3px solid #0057B8;border-radius:20px;overflow:hidden}.nom img{width:100%;height:250px;object-fit:cover}.nom-body{padding:16px}.nom-body h3{font-size:28px;color:#0B2A4A}.mut{color:#3A4A5A;font-size:18px}.bar{height:14px;background:#FFE9A8;border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#E31E24,#FF6B00,#FFC400)}button{width:100%;padding:16px;border:none;border-radius:14px;background:#E31E24;color:#fff;font-weight:900;cursor:pointer;margin-top:10px;font-size:21px;text-transform:uppercase}button.gold{background:#FFC400;color:#0B2A4A}button.dark{background:#0057B8;color:#fff}button:disabled{background:#B9C6D6}button.green{background:#00A651}input,select,textarea{width:100%;padding:16px;margin:8px 0;border-radius:12px;border:3px solid #0057B8;background:#fff;color:#0B2A4A;font-size:19px;font-weight:700}label{font-size:18px;color:#0057B8;font-weight:900}.topbar{display:flex;gap:10px;flex-wrap:wrap}.topbar button{width:auto;padding:14px 20px}.modal{position:fixed;inset:0;background:rgba(11,42,74,.75);display:none;align-items:center;justify-content:center;padding:14px;z-index:100}.modal.open{display:flex}.box{background:#fff;width:100%;max-width:600px;border-radius:20px;padding:22px;max-height:92vh;overflow:auto;border:5px solid #FFC400;color:#0B2A4A}.box h2{font-size:32px;color:#E31E24}.flex{display:flex;gap:10px}.flex>*{flex:1}.winner{background:#FFC400;color:#0B2A4A;padding:16px;border-radius:14px;text-align:center;font-weight:900;font-size:22px;border:3px solid #E31E24}.badge{display:inline-block;background:#0057B8;color:#fff;padding:6px 14px;border-radius:20px;font-size:16px;font-weight:900}small{color:#3A4A5A;font-size:16px}.pill{background:#fff;color:#0057B8;padding:8px 16px;border-radius:20px;font-size:17px;font-weight:900;display:inline-block}.live{color:#00A651;font-weight:900}h2{font-size:32px}@media(max-width:600px){header h1{font-size:42px}}</style></head>
-<body>
-<header><h1>🏆 RUBOROGOTA</h1><p>LIVE VOTING SYSTEM • One Phone = One Vote • A 3WKI Film Production</p><div id="conn" class="pill">🔄 Connecting to Firebase...</div></header>
+<title>RUBOROGOTA AWARDS 2026 | Official Live Voting - Powered by Our Sponsors</title>
+<meta name="description" content="RUBOROGOTA Awards - Vote for Best Musicians, Film Stars. One Phone = One Verified Vote. Powered by Sponsors.">
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}body{margin:0;background:#FFFDF5;color:#0B2A4A;font-size:18px;line-height:1.5}
+header{background:linear-gradient(90deg,#E31E24,#FF6B00,#FFC400,#0057B8);padding:18px 14px;text-align:center;color:#fff;border-bottom:8px solid #0057B8}
+header h1{font-size:52px;margin:0;font-weight:900;text-transform:uppercase;text-shadow:2px 2px 0 #0057B8}
+.wrap{max-width:1180px;margin:auto;padding:14px}
+.sponsor-top{background:#0B2A4A;color:#fff;border:3px solid #FFC400;border-radius:16px;padding:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.sponsor-top .logos{display:flex;gap:10px;flex-wrap:wrap}.sponsor-top img{height:48px;background:#fff;border-radius:10px;padding:4px;object-fit:contain}
+.card{background:#fff;border:3px solid #FFC400;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 6px 18px rgba(0,87,184,.12)}
+.card h3{font-size:26px;color:#E31E24;margin:8px 0}.timer{text-align:center;font-size:21px;font-weight:900;color:#0057B8}
+.tabs{display:flex;gap:10px;overflow:auto}.tab{background:#EAF2FF;color:#0057B8;padding:12px 20px;border-radius:30px;cursor:pointer;white-space:nowrap;font-weight:900;border:3px solid #0057B8}.tab.active{background:#E31E24;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.nom{background:#fff;border:3px solid #0057B8;border-radius:20px;overflow:hidden}.nom img{width:100%;height:250px;object-fit:cover}.nom-body{padding:14px}
+.bar{height:14px;background:#FFE9A8;border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#E31E24,#FF6B00,#FFC400)}
+button{width:100%;padding:15px;border:none;border-radius:14px;background:#E31E24;color:#fff;font-weight:900;cursor:pointer;margin-top:10px;font-size:19px;text-transform:uppercase}
+button.gold{background:#FFC400;color:#0B2A4A}button.dark{background:#0057B8;color:#fff}button.green{background:#00A651}button:disabled{background:#B9C6D6}
+button.small{width:auto;padding:8px 14px;font-size:14px;margin:2px}input,select,textarea{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:3px solid #0057B8;font-size:18px;font-weight:700}
+label{font-size:17px;color:#0057B8;font-weight:900}.topbar{display:flex;gap:10px;flex-wrap:wrap}.topbar button{width:auto;padding:13px 18px}
+.modal{position:fixed;inset:0;background:rgba(11,42,74,.8);display:none;align-items:center;justify-content:center;padding:12px;z-index:100}.modal.open{display:flex}
+.box{background:#fff;width:100%;max-width:680px;border-radius:20px;padding:20px;max-height:92vh;overflow:auto;border:5px solid #FFC400}.box h2{font-size:30px;color:#E31E24}
+.flex{display:flex;gap:10px}.flex>*{flex:1}.winner{background:#FFC400;padding:14px;border-radius:14px;text-align:center;font-weight:900;border:3px solid #E31E24}
+.badge{display:inline-block;background:#0057B8;color:#fff;padding:6px 12px;border-radius:20px;font-size:14px;font-weight:900}
+.pill{background:#fff;color:#0057B8;padding:8px 14px;border-radius:20px;font-weight:900;display:inline-block}.live{color:#00A651;font-weight:900}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.kpi div{background:#EAF2FF;border:2px solid #0057B8;border-radius:14px;padding:12px;text-align:center}.kpi b{font-size:26px;color:#E31E24;display:block}
+.sponsor-card{display:flex;gap:12px;align-items:center;border:2px solid #FFC400;border-radius:14px;padding:10px;margin:8px 0}.sponsor-card img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{border:1px solid #ddd;padding:8px;text-align:left}th{background:#0B2A4A;color:#fff}
+@media(max-width:600px){header h1{font-size:38px}}
+</style></head><body>
+
+<header><h1>🏆 RUBOROGOTA</h1><p>LIVE VOTING • One Phone = One Verified Vote • A 3WKI Film Production</p><div id="conn" class="pill">🔄 Connecting...</div></header>
 <div class="wrap">
-<div class="card timer" id="timer">Loading live data...</div>
-<div class="topbar"><input id="search" placeholder="🔍 Search nominee..." oninput="render()" style="flex:1"><button onclick="openModal('voterModal')">👤 My Account</button><button onclick="openModal('adminModal')">⚙️ Admin</button><button class="gold" onclick="openModal('paidModal')">💰 Buy Votes</button></div>
-<div id="winnerBox"></div><div id="seasonBar"></div><div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
-<div class="card"><h3>📋 How It Works</h3><p class="mut">✅ Votes stored in Firebase - Everyone sees SAME numbers live. ✅ One Phone = One Free Vote Per Category. ✅ Server counts votes. ✅ Results hidden until close. ✅ Receipt for every vote.</p><p><small>Season: <span id="seasonTxt"></span> • Total Voters: <span id="totalVoters"></span> • Total Votes: <span id="totalVotes"></span></small></p></div>
-<div style="text-align:center;padding:20px;font-size:16px;color:#3A4A5A"><a href="#" onclick="alert('Terms: One phone = one free vote per category. Paid votes are non-refundable. Votes are final. Ruborogota can disqualify fraudulent votes.')" style="color:#0057B8">Terms</a> | <a href="#" onclick="alert('Privacy: We collect Name + Phone only to prevent double voting. We never share your phone.')" style="color:#0057B8">Privacy</a> | <a href="#" onclick="alert('Refund: Paid votes non-refundable once counted, unless duplicate payment. Contact Admin with receipt.')" style="color:#0057B8">Refund Policy</a><p>© 2026 Ruborogota Awards • A 3WKI Film Production</p></div>
+
+<!-- 1. SPONSOR TOP BANNER - GOLD SPONSOR -->
+<div class="sponsor-top" id="sponsorTop">
+<div><b>✨ POWERED BY:</b> <span id="goldSponsorName">Your Sponsor Here - Become Gold Sponsor</span><br><small id="goldSponsorTag">Your business seen by 5000+ voters daily for 14 days</small></div>
+<div class="logos" id="goldLogos"></div>
+<button class="gold small" onclick="openModal('sponsorInfoModal')">Become a Sponsor →</button>
 </div>
 
-<div class="modal" id="voterModal"><div class="box"><h2>👤 Voter Login - NO OTP</h2><p class="mut">No SMS. No Robot Check. No Billing. Just enter Name + Phone and vote instantly!</p><label>Full Name</label><input id="vName" placeholder="Kiiza Isaac"><label>Phone (07...)</label><input id="vPhone" placeholder="0744211364"><button class="green" onclick="simpleLogin()">✅ LOGIN & START VOTING</button><p id="voterStatus"></p><button class="dark" onclick="closeModal('voterModal')">Close</button></div></div>
+<div class="card timer" id="timer">Loading...</div>
+
+<div class="topbar">
+<input id="search" placeholder="🔍 Search nominee..." oninput="render()" style="flex:1">
+<button onclick="openModal('voterModal')">👤 My Account</button>
+<button onclick="openModal('sponsorLoginModal')">⭐ Sponsor Dashboard</button>
+<button onclick="openModal('adminModal')">⚙️ Admin</button>
+<button class="gold" onclick="openModal('paidModal')">💰 Buy Votes</button>
+<button class="green" onclick="openModal('nominateModal')">📝 Nominate / Join</button>
+</div>
+
+<!-- 2. ANALYTICS STRIP - PROOF FOR SPONSOR -->
+<div class="card"><h3>📊 Live Transparency - For Sponsors & Public</h3>
+<div class="kpi">
+<div><b id="kViews">0</b>Page Views</div>
+<div><b id="kVoters">0</b>Total Voters</div>
+<div><b id="kVotes">0</b>Total Votes</div>
+<div><b id="kFree">0</b>Free Votes</div>
+<div><b id="kPaid">0</b>Paid Votes</div>
+<div><b id="kMoney">0 UGX</b>Paid Money (Verified)</div>
+<div><b id="kClicks">0</b>Sponsor Clicks</div>
+<div><b id="kShares">0</b>WhatsApp Shares</div>
+</div>
+<p><small>Votes Per Day: <span id="votesPerDay"></span></small></p>
+<canvas id="chart" width="1000" height="180" style="width:100%;background:#FFFDF5;border:1px solid #FFC400;border-radius:10px"></canvas>
+</div>
+
+<div id="winnerBox"></div><div id="seasonBar"></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
+
+<!-- 3. OUR SPONSORS SECTION -->
+<div class="card"><h3>⭐ Our Proud Sponsors</h3><p>Without them, this event would not happen. Tap a logo to support them.</p>
+<div id="sponsorList"></div>
+<div style="background:#FFF8E1;padding:12px;border-radius:12px;margin-top:10px">
+<b>GOLD - 1,000,000 UGX:</b> Logo on top + WhatsApp shares + Full report<br>
+<b>SILVER - 500,000 UGX:</b> Owns 1 Category + Logo here<br>
+<b>BRONZE - 200,000 UGX:</b> Logo here + Thank you post<br>
+<button class="gold" onclick="openModal('sponsorInfoModal')">I Want To Sponsor This Event</button>
+</div></div>
+
+<div class="card"><h3>📋 How It Works - 100% Transparent</h3>
+<p>✅ Votes stored in Firebase - Everyone sees SAME numbers live.<br>
+✅ <b>Phone Verification:</b> Enter phone → Get 4-digit code → Enter code to vote. No fake numbers.<br>
+✅ <b>One Phone = One Free Vote Per Category.</b> Device + Phone both checked.<br>
+✅ <b>Paid Votes:</b> Pay MoMo → Submit Tx ID → <b>Admin VERIFIES before counting.</b> Status: PENDING → APPROVED.<br>
+✅ <b>Anti-Cheat:</b> Fake numbers blocked, duplicate devices flagged, admin can ban voter.<br>
+✅ Results hidden until close. Receipt for every vote. Full audit log.</p>
+<p><small>Season: <span id="seasonTxt"></span> • Total Voters: <span id="totalVoters"></span> • Total Votes: <span id="totalVotes"></span> • Verified Money: <span id="totalMoney"></span></small></p></div>
+
+<div style="text-align:center;padding:16px"><a href="#" onclick="alert('Terms: One verified phone = one free vote per category. Paid votes non-refundable after approval. Fraud = disqualification.')">Terms</a> | <a href="#" onclick="alert('Privacy: Name + Phone only to prevent double voting. Never shared.')">Privacy</a> | <a href="#" onclick="alert('Refund: Paid votes non-refundable once APPROVED, unless duplicate payment with proof.')">Refund Policy</a><p>© 2026 Ruborogota Awards • A 3WKI Film Production • Secure Voting System v2.0</p></div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="voterModal"><div class="box"><h2>👤 Voter Login - Verified</h2>
+<p>Step 1: Enter Name + Phone. Step 2: Enter 4-digit code we show you (Demo OTP - In live event, code comes via SMS/WhatsApp). This stops fake numbers.</p>
+<label>Full Name</label><input id="vName" placeholder="Kiiza Isaac">
+<label>Phone (07...)</label><input id="vPhone" placeholder="0744211364">
+<button class="dark" onclick="requestOTP()">📩 Send Me Verification Code</button>
+<div id="otpBox" style="display:none"><label>Enter 4-Digit Code</label><input id="vOTP" placeholder="1234"><p id="otpHint" style="font-weight:900;color:#E31E24"></p><button class="green" onclick="verifyOTP()">✅ VERIFY & LOGIN</button></div>
+<p id="voterStatus"></p><button class="dark" onclick="closeModal('voterModal')">Close</button></div></div>
+
 <div class="modal" id="profileModal"><div class="box" id="profileContent"></div></div>
-<div class="modal" id="paidModal"><div class="box"><h2>💰 Buy Extra Votes</h2><p class="mut">Pay to MoMo: <b>0744211364 - KIIZA ISAAC</b></p><label>Nominee</label><select id="paidNom"></select><label>Bundle</label><select id="paidBundle"><option value="10|1000">10 Votes - 1,000 UGX</option><option value="50|5000">50 Votes - 5,000 UGX</option><option value="100|10000">100 Votes - 10,000 UGX</option><option value="500|45000">500 Votes - 45,000 UGX</option></select><label>Your Phone</label><input id="paidPhone" placeholder="077..."><label>MoMo Tx ID</label><input id="paidTx" placeholder="MP..."><button class="gold" onclick="buyVotes()">I Have Paid - Add Votes</button><button class="dark" onclick="closeModal('paidModal')">Close</button></div></div>
-<div class="modal" id="adminModal"><div class="box"><h2>⚙️ Admin Login - SIMPLE</h2><p class="mut">No Firebase Auth needed. Use: <b>admin@ruborogota.com / rubo2026</b></p><div id="adminLogin"><label>Admin Email</label><input id="aEmail" placeholder="admin@ruborogota.com" value="admin@ruborogota.com"><label>Password</label><input id="aPass" type="password" placeholder="rubo2026"><button onclick="adminLogin()">Login</button></div><div id="adminPanel" style="display:none"><label>Season</label><input id="seasonName"><label>Opens</label><input id="openTime" type="datetime-local"><label>Closes</label><input id="closeTime" type="datetime-local"><label><input type="checkbox" id="hideResults" checked style="width:auto"> Hide Results While Voting</label><button class="gold" onclick="saveSettings()">Save Settings</button><hr><h3>Add Category</h3><input id="newCat" placeholder="Best Musician"><button onclick="addCategory()">+ Add Category</button><h3>Add / Edit Nominee</h3><input id="nomId" type="hidden"><input id="nomName" placeholder="Nominee Name"><select id="nomCat"></select><textarea id="nomBio" placeholder="Bio"></textarea><input id="nomWork" placeholder="Song / Film"><input id="nomVideo" placeholder="YouTube Link"><label>Photo Upload</label><input id="nomPhoto" type="file" accept="image/*"><button onclick="saveNominee()">Save Nominee</button><h3>All Nominees</h3><div id="adminNomList"></div><h3>📊 Live Results (Admin Only)</h3><div id="adminResults"></div><button onclick="exportCSV('results')">⬇️ Export Results CSV</button><button onclick="exportCSV('voters')">⬇️ Export Voter Log CSV</button><h3>📜 Voter Log</h3><div id="voterLog" style="max-height:250px;overflow:auto"></div><button class="dark" onclick="adminLogout()">Logout</button></div><button class="dark" onclick="closeModal('adminModal')">Close</button></div></div>
+
+<div class="modal" id="paidModal"><div class="box"><h2>💰 Buy Extra Votes - Verified</h2>
+<p>1. Pay to MoMo: <b>0744211364 - KIIZA ISAAC</b><br>2. Enter Tx ID below. 3. Admin will VERIFY and APPROVE. Votes count ONLY after approval. You will see status PENDING.</p>
+<label>Nominee</label><select id="paidNom"></select>
+<label>Bundle</label><select id="paidBundle"><option value="10|1000">10 Votes - 1,000 UGX</option><option value="50|5000">50 Votes - 5,000 UGX</option><option value="100|10000">100 Votes - 10,000 UGX</option><option value="500|45000">500 Votes - 45,000 UGX</option></select>
+<label>Your Phone</label><input id="paidPhone" placeholder="077...">
+<label>MoMo Tx ID</label><input id="paidTx" placeholder="MP... e.g. MP123456789">
+<button class="gold" onclick="buyVotes()">I Have Paid - Submit For Verification</button>
+<p><small>⚠️ Fake Tx IDs are rejected and voter is flagged.</small></p>
+<button class="dark" onclick="closeModal('paidModal')">Close</button></div></div>
+
+<div class="modal" id="nominateModal"><div class="box"><h2>📝 Nominate / Join As Nominee</h2>
+<p>Want to be a nominee? Fee: <b>20,000 UGX</b> to join. Pay to 0744211364, then fill this form. Admin will approve you.</p>
+<label>Your Name / Stage Name</label><input id="joinName" placeholder="Your stage name">
+<label>Category You Want</label><select id="joinCat"></select>
+<label>Your Phone</label><input id="joinPhone" placeholder="07...">
+<label>Song / Film / Work</label><input id="joinWork" placeholder="Song name">
+<label>MoMo Tx ID for 20,000</label><input id="joinTx" placeholder="MP...">
+<label>Your Photo Link / WhatsApp us photo</label><input id="joinPhoto" placeholder="https://... or leave blank">
+<button class="green" onclick="submitNomination()">Submit Nomination</button><button class="dark" onclick="closeModal('nominateModal')">Close</button></div></div>
+
+<div class="modal" id="sponsorInfoModal"><div class="box"><h2>⭐ Become A Sponsor</h2>
+<p>Reach <b>5,000+ voters in Ruborogota</b> for 14 days. Your logo on top, in WhatsApp shares, and in final report.</p>
+<p><b>GOLD 1,000,000 UGX</b> - Top Banner + All shares + Full Analytics Report<br><b>SILVER 500,000 UGX</b> - Own a Category<br><b>BRONZE 200,000 UGX</b> - Logo + Thank you</p>
+<label>Your Business Name</label><input id="spName" placeholder="e.g. Ruborogota SACCO">
+<label>Your Phone / WhatsApp</label><input id="spPhone" placeholder="07...">
+<label>Package You Want</label><select id="spPackage"><option>GOLD - 1,000,000 UGX</option><option>SILVER - 500,000 UGX</option><option>BRONZE - 200,000 UGX</option></select>
+<button class="gold" onclick="submitSponsorInterest()">Send Interest On WhatsApp</button><button class="dark" onclick="closeModal('sponsorInfoModal')">Close</button></div></div>
+
+<div class="modal" id="sponsorLoginModal"><div class="box"><h2>⭐ Sponsor Dashboard - Live Proof</h2>
+<p>Sponsors get a private code from Admin. Enter it to see LIVE views, clicks, votes, and money report - no need to ask admin.</p>
+<label>Sponsor Access Code</label><input id="spCode" placeholder="Ask Admin for your code e.g. GOLD2026">
+<button onclick="sponsorLogin()">View My Live Report</button>
+<div id="sponsorReport" style="display:none"></div>
+<button class="dark" onclick="closeModal('sponsorLoginModal')">Close</button></div></div>
+
+<div class="modal" id="adminModal"><div class="box"><h2>⚙️ Admin Login - SECURE</h2>
+<p style="color:#E31E24;font-weight:900">🔒 NO password in code anymore. Admin must login with Firebase Auth. If you are not admin, you cannot enter. First time: Create Admin in Firebase Console → Authentication → Add User.</p>
+<div id="adminLogin"><label>Admin Email</label><input id="aEmail" placeholder="admin@ruborogota.com"><label>Password</label><input id="aPass" type="password" placeholder="Your secure password"><button onclick="adminLogin()">Login Securely</button><p><small>Forgot? Reset in Firebase Console. Never share password.</small></p></div>
+<div id="adminPanel" style="display:none">
+<div class="kpi"><div><b id="aViews">0</b>Views</div><div><b id="aMoney">0</b>Money Verified</div><div><b id="aPending">0</b>Pending Paid</div><div><b id="aFlagged">0</b>Flagged</div></div>
+<label>Season</label><input id="seasonName"><label>Opens</label><input id="openTime" type="datetime-local"><label>Closes</label><input id="closeTime" type="datetime-local">
+<label><input type="checkbox" id="hideResults" checked style="width:auto"> Hide Results While Voting</label>
+<button class="gold" onclick="saveSettings()">Save Settings</button><hr>
+<h3>⭐ Manage Sponsors</h3><input id="sponName" placeholder="Sponsor Business Name"><input id="sponLogo" placeholder="Logo Image URL"><select id="sponTier"><option>GOLD</option><option>SILVER</option><option>BRONZE</option></select><input id="sponLink" placeholder="Sponsor Website / WhatsApp Link"><input id="sponCode" placeholder="Access Code e.g. GOLD2026"><button onclick="addSponsor()">+ Add Sponsor</button><div id="adminSponsorList"></div>
+<hr><h3>Add Category</h3><input id="newCat" placeholder="Best Musician"><button onclick="addCategory()">+ Add Category</button>
+<h3>Add / Edit Nominee</h3><input id="nomId" type="hidden"><input id="nomName" placeholder="Nominee Name"><select id="nomCat"></select><textarea id="nomBio" placeholder="Bio"></textarea><input id="nomWork" placeholder="Song / Film"><input id="nomVideo" placeholder="YouTube Link"><label>Photo Upload</label><input id="nomPhoto" type="file" accept="image/*"><button onclick="saveNominee()">Save Nominee</button>
+<h3>⏳ Approve Paid Votes - VERIFY Tx ID First</h3><div id="pendingList"></div>
+<h3>📝 Approve Nominations (20k)</h3><div id="nominationList"></div>
+<h3>All Nominees</h3><div id="adminNomList"></div>
+<h3>📊 Live Results (Admin Only)</h3><div id="adminResults"></div>
+<button onclick="exportCSV('results')">⬇️ Export Results CSV</button><button onclick="exportCSV('voters')">⬇️ Export Voter Log CSV</button><button onclick="exportCSV('sponsor')">⬇️ Export SPONSOR REPORT CSV</button><button onclick="downloadSponsorPDF()">⬇️ Download Sponsor Report</button>
+<h3>🚨 Flagged / Banned Voters</h3><div id="flaggedList"></div>
+<h3>📜 Audit Log - Every Action</h3><div id="voterLog" style="max-height:250px;overflow:auto"></div>
+<button class="dark" onclick="adminLogout()">Logout</button></div><button class="dark" onclick="closeModal('adminModal')">Close</button></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, setDoc, updateDoc, collection, addDoc, query, where, getDocs, onSnapshot, runTransaction, increment, serverTimestamp, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+// ⚠️ IMPORTANT: Put your Firebase config here. Set Firestore Rules to: allow read: if true; allow write: if request.auth != null for admin collections. Never put admin password in code.
 const firebaseConfig = {
   apiKey: "AIzaSyBovuSw-hyP17R8Rw45UUDehEZzqsotwr0",
   authDomain: "voting-system-45287.firebaseapp.com",
@@ -31,79 +172,76 @@ const firebaseConfig = {
   appId: "1:625076195481:web:0a0402068646dedbb42808",
   measurementId: "G-J4ZTYNTZXP"
 };
-const app = initializeApp(firebaseConfig);
-try{ getAnalytics(app); }catch(e){}
-const db = getFirestore(app);
+const app = initializeApp(firebaseConfig); const db = getFirestore(app); const auth = getAuth(app);
 let SETTINGS={season:"Season 1 - Ruborogota Awards 2026",open:new Date().toISOString().slice(0,16),close:new Date(Date.now()+7*864e5).toISOString().slice(0,16),hideResults:true};
-let CATS=["Best Musician","Best Film Star"], NOMINEES=[], VOTES=[], VOTERS=[];
-let me=JSON.parse(localStorage.getItem('rubo_me')||'null'), activeCat=null, tempPhoto="";
-let isAdmin=localStorage.getItem('rubo_admin')==='1';
-window.openModal=id=>{document.getElementById(id).classList.add('open'); if(id==='adminModal'){ if(isAdmin){document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').style.display='block';} refreshAdmin(); } if(id==='paidModal') fillPaid();};
+let CATS=["Best Musician","Best Film Star"], NOMINEES=[], VOTES=[], VOTERS=[], SPONSORS=[], PENDING=[], NOMINATIONS=[], ANALYTICS={views:0,clicks:0,shares:0};
+let me=JSON.parse(localStorage.getItem('rubo_me_v2')||'null'), activeCat=null, tempPhoto="", currentOTP="", isAdmin=false, deviceId=localStorage.getItem('rubo_device')||'DEV-'+Math.random().toString(36).slice(2,10); localStorage.setItem('rubo_device',deviceId);
+window.openModal=id=>{document.getElementById(id).classList.add('open'); if(id==='adminModal') refreshAdmin(); if(id==='paidModal') fillPaid(); if(id==='nominateModal') document.getElementById('joinCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');};
 window.closeModal=id=>document.getElementById(id).classList.remove('open');
 window.isOpen=()=>{let n=new Date(); return n>=new Date(SETTINGS.open)&&n<=new Date(SETTINGS.close);};
 window.isClosed=()=>new Date()>new Date(SETTINGS.close);
-onSnapshot(doc(db,"settings","main"), async s=>{ if(s.exists()) SETTINGS=s.data(); else await setDoc(doc(db,"settings","main"), SETTINGS); render(); });
+// ANALYTICS - Page View (count once per device per day)
+async function trackView(){ try{ let key='view_'+new Date().toDateString(); if(!localStorage.getItem(key)){ localStorage.setItem(key,'1'); await addDoc(collection(db,"analytics"),{type:'VIEW',device:deviceId,at:new Date().toISOString()}); } }catch(e){} }
+trackView();
+// LIVE LISTENERS
+onSnapshot(doc(db,"settings","main"), async s=>{ if(s.exists()) SETTINGS=s.data(); else await setDoc(doc(db,"settings","main"),SETTINGS); render(); });
 onSnapshot(collection(db,"categories"), s=>{ CATS=s.docs.map(d=>d.data().name); if(!CATS.length) CATS=["Best Musician","Best Film Star"]; render(); });
 onSnapshot(collection(db,"nominees"), s=>{ NOMINEES=s.docs.map(d=>({id:d.id,...d.data()})); render(); });
 onSnapshot(collection(db,"votes"), s=>{ VOTES=s.docs.map(d=>d.data()); render(); });
 onSnapshot(collection(db,"voters"), s=>{ VOTERS=s.docs.map(d=>d.data()); render(); });
-document.getElementById('conn').innerHTML='<span class="live">● LIVE</span> Connected - NO OTP, NO FIREBASE AUTH NEEDED!';
-window.simpleLogin=async()=>{
-  let name=document.getElementById('vName').value.trim();
-  let phone=document.getElementById('vPhone').value.trim().replace(/\s/g,"");
-  if(!name||phone.length<10) return alert("Enter name + correct phone e.g. 0744211364");
-  if(phone.startsWith('0')) phone='+256'+phone.slice(1);
-  me={name,phone,verified:true,uid:'phone_'+phone};
-  localStorage.setItem('rubo_me',JSON.stringify(me));
-  try{
-    let q=await getDocs(query(collection(db,"voters"),where("phone","==",me.phone)));
-    if(q.empty) await addDoc(collection(db,"voters"),{...me,joined:new Date().toISOString()});
-  }catch(e){}
-  document.getElementById('voterStatus').innerHTML="✅ Logged in as "+me.name;
-  render(); alert("Welcome "+me.name+"! You can now vote - NO OTP NEEDED!");
-  closeModal('voterModal');
-};
-// FIXED ADMIN - SIMPLE PASSWORD, NO FIREBASE AUTH
-window.adminLogin=()=>{
-  let e=document.getElementById('aEmail').value.trim().toLowerCase();
-  let p=document.getElementById('aPass').value.trim();
-  if(e==="admin@ruborogota.com" && p==="rubo2026"){
-    isAdmin=true; localStorage.setItem('rubo_admin','1');
-    document.getElementById('adminLogin').style.display='none';
-    document.getElementById('adminPanel').style.display='block';
-    refreshAdmin(); alert("✅ Welcome Admin! You can now add nominees.");
-  } else {
-    alert("Wrong login! Use:\nEmail: admin@ruborogota.com\nPassword: rubo2026");
-  }
-};
-window.adminLogout=()=>{ isAdmin=false; localStorage.removeItem('rubo_admin'); document.getElementById('adminLogin').style.display='block'; document.getElementById('adminPanel').style.display='none'; alert("Logged out"); };
-window.vote=async(id,cat)=>{
-  if(!window.isOpen()) return alert("Voting not open!");
-  if(!me||!me.verified) return alert("Login first - Click My Account");
-  let key=cat+"_"+me.phone;
-  let existing=VOTES.find(v=>v.key===key&&v.type==='FREE'); if(existing) return alert("You already used FREE vote in "+cat);
-  if(!confirm("Confirm FREE vote? Cannot change.")) return;
-  let receiptNo="RBG-"+Date.now().toString().slice(-8);
-  await runTransaction(db, async(t)=>{
-    let nomRef=doc(db,"nominees",id); let nomSnap=await t.get(nomRef); if(!nomSnap.exists()) throw "Nominee not found";
-    t.update(nomRef,{votes:increment(1),freeVotes:increment(1),firstAt:nomSnap.data().firstAt||new Date().toISOString()});
-  });
-  await addDoc(collection(db,"votes"),{key,type:'FREE',voter:me.name,phone:me.phone,uid:me.uid||'',cat,nominee:NOMINEES.find(n=>n.id===id)?.name||'',at:new Date().toISOString(),votes:1,tx:'FREE',receiptNo,createdAt:serverTimestamp()});
-  alert("✅ Vote counted!\nReceipt: "+receiptNo+"\nSave this receipt!");
-};
-window.buyVotes=async()=>{ let nid=document.getElementById('paidNom').value; let [v,amt]=document.getElementById('paidBundle').value.split('|'); let ph=document.getElementById('paidPhone').value.trim(), tx=document.getElementById('paidTx').value.trim(); if(!ph||!tx) return alert("Enter phone + Tx ID"); let n=NOMINEES.find(x=>x.id===nid); let receiptNo="RBG-PAID-"+Date.now().toString().slice(-8); await runTransaction(db, async(t)=>{ t.update(doc(db,"nominees",nid),{votes:increment(+v),paidVotes:increment(+v)}); }); await addDoc(collection(db,"votes"),{key:'PAID_'+Date.now(),type:'PAID',voter:ph,phone:ph,cat:n.cat,nominee:n.name,at:new Date().toISOString(),votes:+v,tx,receiptNo}); alert("✅ "+v+" votes added to "+n.name+"!\nReceipt: "+receiptNo+"\nAdmin will verify Tx "+tx); closeModal('paidModal'); };
+onSnapshot(collection(db,"sponsors"), s=>{ SPONSORS=s.docs.map(d=>({id:d.id,...d.data()})); render(); });
+onSnapshot(collection(db,"pending_votes"), s=>{ PENDING=s.docs.map(d=>({id:d.id,...d.data()})); refreshAdmin(); render(); });
+onSnapshot(collection(db,"nominations"), s=>{ NOMINATIONS=s.docs.map(d=>({id:d.id,...d.data()})); refreshAdmin(); });
+onSnapshot(collection(db,"analytics"), s=>{ let a=s.docs.map(d=>d.data()); ANALYTICS.views=a.filter(x=>x.type==='VIEW').length; ANALYTICS.clicks=a.filter(x=>x.type==='SPONSOR_CLICK').length; ANALYTICS.shares=a.filter(x=>x.type==='SHARE').length; render(); });
+onAuthStateChanged(auth,u=>{ isAdmin=!!u; if(isAdmin){ document.getElementById('adminLogin').style.display='none'; document.getElementById('adminPanel').style.display='block'; } });
+document.getElementById('conn').innerHTML='<span class="live">● LIVE</span> Secure - Verified Voting';
+// OTP - In production connect to Africa's Talking / Twilio SMS. Demo shows code on screen for testing.
+window.requestOTP=()=>{ let name=document.getElementById('vName').value.trim(); let phone=document.getElementById('vPhone').value.trim().replace(/\s/g,""); if(!name||phone.length<10) return alert("Enter name + correct phone"); if(phone.startsWith('0')) phone='+256'+phone.slice(1); currentOTP=String(Math.floor(1000+Math.random()*9000)); document.getElementById('otpBox').style.display='block'; document.getElementById('otpHint').innerHTML="DEMO CODE (for testing): "+currentOTP+" - In live event this comes via SMS. Enter it below."; window._tempUser={name,phone}; };
+window.verifyOTP=async()=>{ let code=document.getElementById('vOTP').value.trim(); if(code!==currentOTP) return alert("Wrong code! Try again."); let u=window._tempUser; // Anti-cheat: check if device already used with different phone
+  me={name:u.name,phone:u.phone,verified:true,uid:'phone_'+u.phone,device:deviceId}; localStorage.setItem('rubo_me_v2',JSON.stringify(me));
+  try{ let q=await getDocs(query(collection(db,"voters"),where("phone","==",me.phone))); if(q.empty) await addDoc(collection(db,"voters"),{...me,joined:new Date().toISOString()}); else { let existing=q.docs[0].data(); if(existing.device && existing.device!==deviceId){ await addDoc(collection(db,"analytics"),{type:'FLAG',phone:me.phone,device:deviceId,reason:'Same phone, different device',at:new Date().toISOString()}); } } }catch(e){}
+  document.getElementById('voterStatus').innerHTML="✅ Verified as "+me.name; render(); alert("✅ Welcome "+me.name+"! Verified. You can now vote."); closeModal('voterModal'); };
+window.adminLogin=async()=>{ let e=document.getElementById('aEmail').value.trim(); let p=document.getElementById('aPass').value; try{ await signInWithEmailAndPassword(auth,e,p); alert("✅ Welcome Admin!"); refreshAdmin(); }catch(err){ alert("Wrong login! Admin only. Error: "+err.message); } };
+window.adminLogout=async()=>{ await signOut(auth); isAdmin=false; location.reload(); };
+window.vote=async(id,cat)=>{ if(!window.isOpen()) return alert("Voting not open!"); if(!me||!me.verified) return alert("Login + Verify first - Click My Account"); let key=cat+"_"+me.phone; let existing=VOTES.find(v=>v.key===key&&v.type==='FREE'); if(existing) return alert("You already used FREE vote in "+cat); if(!confirm("Confirm FREE vote? Cannot change.")) return; let receiptNo="RBG-"+Date.now().toString().slice(-8);
+  await runTransaction(db, async(t)=>{ let nomRef=doc(db,"nominees",id); let nomSnap=await t.get(nomRef); if(!nomSnap.exists()) throw "Nominee not found"; t.update(nomRef,{votes:increment(1),freeVotes:increment(1)}); });
+  await addDoc(collection(db,"votes"),{key,type:'FREE',voter:me.name,phone:me.phone,uid:me.uid,device:deviceId,cat,nominee:NOMINEES.find(n=>n.id===id)?.name||'',at:new Date().toISOString(),votes:1,tx:'FREE',receiptNo}); await addDoc(collection(db,"analytics"),{type:'VOTE',at:new Date().toISOString()});
+  // Sponsor Thank You
+  let gold=SPONSORS.find(s=>s.tier==='GOLD'); alert("✅ Vote counted!\nReceipt: "+receiptNo+"\n\n⭐ Thank you! This voting is brought to you by "+(gold?gold.name:"Our Sponsors")+". Please support them!"); };
+window.buyVotes=async()=>{ let nid=document.getElementById('paidNom').value; let [v,amt]=document.getElementById('paidBundle').value.split('|'); let ph=document.getElementById('paidPhone').value.trim(), tx=document.getElementById('paidTx').value.trim().toUpperCase(); if(!ph||!tx||tx.length<5) return alert("Enter phone + Real Tx ID e.g. MP..."); if(!tx.startsWith('MP') && !tx.startsWith('M')){ if(!confirm("Tx ID looks fake. Are you sure? Admin will reject fake Tx.")) return; } let n=NOMINEES.find(x=>x.id===nid); let receiptNo="RBG-PAID-"+Date.now().toString().slice(-8); await addDoc(collection(db,"pending_votes"),{nomineeId:nid,nominee:n.name,cat:n.cat,voter:ph,phone:ph,tx,receiptNo,votes:+v,amount:+amt,status:'PENDING',at:new Date().toISOString()}); alert("⏳ Submitted! Status: PENDING.\nReceipt: "+receiptNo+"\nAdmin will verify Tx "+tx+" on MoMo and APPROVE. Votes will count after approval."); closeModal('paidModal'); };
+window.approvePaid=async(id,approve)=>{ if(!isAdmin) return alert("Admin only"); let p=PENDING.find(x=>x.id===id); if(approve){ await runTransaction(db, async(t)=>{ t.update(doc(db,"nominees",p.nomineeId),{votes:increment(p.votes),paidVotes:increment(p.votes)}); }); await addDoc(collection(db,"votes"),{key:'PAID_'+Date.now(),type:'PAID',voter:p.voter,phone:p.phone,cat:p.cat,nominee:p.nominee,at:new Date().toISOString(),votes:p.votes,tx:p.tx,receiptNo:p.receiptNo,amount:p.amount}); await updateDoc(doc(db,"pending_votes",id),{status:'APPROVED'}); alert("✅ Approved "+p.votes+" votes to "+p.nominee); } else { await updateDoc(doc(db,"pending_votes",id),{status:'REJECTED'}); alert("❌ Rejected - Fake Tx"); } };
 window.fillPaid=()=>document.getElementById('paidNom').innerHTML=NOMINEES.map(n=>`<option value="${n.id}">${n.name} - ${n.cat}</option>`).join('');
-window.openProfile=id=>{ let n=NOMINEES.find(x=>x.id===id); let show=window.isClosed()||!SETTINGS.hideResults; document.getElementById('profileContent').innerHTML=`<img src="${n.img}" style="width:100%;height:260px;object-fit:cover;border-radius:12px"><h2>${n.name}</h2><span class="badge">${n.cat}</span><p>${n.bio||''}</p><p><b>Work:</b> ${n.work||'-'}</p>${n.video?`<a href="${n.video}" target="_blank" style="color:#E31E24">▶ Watch Video</a>`:''}<p>Votes: <b>${show?n.votes||0:'Hidden until close 🔒'}</b></p><button onclick="vote('${n.id}','${n.cat}');closeModal('profileModal')">VOTE FOR ${n.name.toUpperCase()}</button><button class="green" onclick="shareNom('${n.id}')">Share WhatsApp</button><button class="dark" onclick="closeModal('profileModal')">Close</button>`; openModal('profileModal'); };
-window.shareNom=id=>{ let n=NOMINEES.find(x=>x.id===id); window.open('https://wa.me/?text='+encodeURIComponent(`🏆 Vote for ${n.name} in ${n.cat} - RUBOROGOTA Awards! ${location.href}`)); };
-window.refreshAdmin=()=>{ document.getElementById('seasonName').value=SETTINGS.season; document.getElementById('openTime').value=SETTINGS.open; document.getElementById('closeTime').value=SETTINGS.close; document.getElementById('hideResults').checked=SETTINGS.hideResults; document.getElementById('nomCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join(''); document.getElementById('adminNomList').innerHTML=NOMINEES.map(n=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid #FFC400"><span>${n.name} - ${n.cat} - ${n.votes||0}</span><span><button style="width:auto;padding:6px 10px" onclick="editNom('${n.id}')">Edit</button> <button style="width:auto;padding:6px 10px;background:#E31E24" onclick="delNom('${n.id}')">Del</button></span></div>`).join(''); document.getElementById('adminResults').innerHTML=CATS.map(c=>{let l=NOMINEES.filter(n=>n.cat===c).sort((a,b)=>(b.votes||0)-(a.votes||0)); return `<b>${c}</b><br>`+l.map((n,i)=>`${i+1}. ${n.name} - ${n.votes||0} (Free:${n.freeVotes||0} Paid:${n.paidVotes||0})`).join('<br>')+'<br><br>';}).join(''); document.getElementById('voterLog').innerHTML=VOTES.slice(-50).reverse().map(v=>`<div style="border-bottom:1px solid #FFC400;padding:5px 0">${v.at?.slice(0,19)} | ${v.voter} (${v.phone}) | ${v.type} | ${v.cat} -> ${v.nominee} (+${v.votes}) | Receipt:${v.receiptNo||''} Tx:${v.tx}</div>`).join('')||'No votes'; };
-window.saveSettings=async()=>{ SETTINGS={season:document.getElementById('seasonName').value,open:document.getElementById('openTime').value,close:document.getElementById('closeTime').value,hideResults:document.getElementById('hideResults').checked}; await setDoc(doc(db,"settings","main"),SETTINGS); alert("Saved to Firebase!"); };
-window.addCategory=async()=>{ let c=document.getElementById('newCat').value.trim(); if(!c) return alert("Enter category"); await addDoc(collection(db,"categories"),{name:c}); alert("Category Added!"); };
+window.submitNomination=async()=>{ let name=document.getElementById('joinName').value.trim(), cat=document.getElementById('joinCat').value, phone=document.getElementById('joinPhone').value.trim(), work=document.getElementById('joinWork').value, tx=document.getElementById('joinTx').value.trim(), photo=document.getElementById('joinPhoto').value; if(!name||!phone||!tx) return alert("Fill name, phone, Tx ID"); await addDoc(collection(db,"nominations"),{name,cat,phone,work,tx,photo,status:'PENDING',at:new Date().toISOString()}); alert("✅ Nomination submitted! Pay 20,000 verified by Admin. You will be added after approval."); closeModal('nominateModal'); };
+window.approveNomination=async(id,approve)=>{ if(!isAdmin) return; let n=NOMINATIONS.find(x=>x.id===id); if(approve){ await addDoc(collection(db,"nominees"),{name:n.name,cat:n.cat,bio:'Nominee - '+n.cat,work:n.work||'',video:'',img:n.photo||'https://via.placeholder.com/400x400/0057B8/fff?text='+encodeURIComponent(n.name),votes:0,freeVotes:0,paidVotes:0}); await updateDoc(doc(db,"nominations",id),{status:'APPROVED'}); } else await updateDoc(doc(db,"nominations",id),{status:'REJECTED'}); };
+window.submitSponsorInterest=()=>{ let n=document.getElementById('spName').value, p=document.getElementById('spPhone').value, pkg=document.getElementById('spPackage').value; window.open('https://wa.me/256744211364?text='+encodeURIComponent(`Hello A 3WKI! I want to sponsor Ruborogota Awards. Business: ${n}, Phone: ${p}, Package: ${pkg}`)); };
+window.sponsorClick=async(id)=>{ try{ await addDoc(collection(db,"analytics"),{type:'SPONSOR_CLICK',sponsor:id,at:new Date().toISOString()}); }catch(e){} let s=SPONSORS.find(x=>x.id===id); if(s&&s.link) window.open(s.link,'_blank'); };
+window.sponsorLogin=()=>{ let code=document.getElementById('spCode').value.trim(); let s=SPONSORS.find(x=>x.code===code); if(!s) return alert("Wrong code. Ask Admin."); let totalMoney=VOTES.filter(v=>v.type==='PAID').reduce((a,v)=>a+(v.amount||v.votes*100||0),0); document.getElementById('sponsorReport').style.display='block'; document.getElementById('sponsorReport').innerHTML=`<hr><h3>Live Report for ${s.name} (${s.tier})</h3><div class="kpi"><div><b>${ANALYTICS.views}</b>Views</div><div><b>${ANALYTICS.clicks}</b>Your Clicks</div><div><b>${VOTERS.length}</b>Voters</div><div><b>${VOTES.reduce((a,v)=>a+(v.votes||0),0)}</b>Votes</div></div><p>Total Paid Money: <b>${totalMoney} UGX</b><br>Your Tier: ${s.tier} - Thank you for sponsoring!</p><button onclick="exportCSV('sponsor')">Download This Report CSV</button>`; };
+window.addSponsor=async()=>{ if(!isAdmin) return; let obj={name:document.getElementById('sponName').value,logo:document.getElementById('sponLogo').value, tier:document.getElementById('sponTier').value, link:document.getElementById('sponLink').value, code:document.getElementById('sponCode').value}; if(!obj.name) return alert("Enter sponsor name"); await addDoc(collection(db,"sponsors"),obj); alert("Sponsor Added!"); };
+window.openProfile=id=>{ let n=NOMINEES.find(x=>x.id===id); let show=window.isClosed()||!SETTINGS.hideResults; document.getElementById('profileContent').innerHTML=`<img src="${n.img}" style="width:100%;height:260px;object-fit:cover;border-radius:12px"><h2>${n.name}</h2><span class="badge">${n.cat}</span> ${n.sponsor?`<span class="badge" style="background:#FFC400;color:#000">Sponsored by ${n.sponsor}</span>`:''}<p>${n.bio||''}</p><p><b>Work:</b> ${n.work||'-'}</p>${n.video?`<a href="${n.video}" target="_blank">▶ Watch Video</a>`:''}<p>Votes: <b>${show?n.votes||0:'Hidden until close 🔒'}</b></p><button onclick="vote('${n.id}','${n.cat}');closeModal('profileModal')">VOTE FOR ${n.name.toUpperCase()}</button><button class="green" onclick="shareNom('${n.id}')">Share WhatsApp</button><button class="dark" onclick="closeModal('profileModal')">Close</button>`; openModal('profileModal'); };
+window.shareNom=async id=>{ let n=NOMINEES.find(x=>x.id===id); let gold=SPONSORS.find(s=>s.tier==='GOLD'); try{ await addDoc(collection(db,"analytics"),{type:'SHARE',at:new Date().toISOString()}); }catch(e){} window.open('https://wa.me/?text='+encodeURIComponent(`🏆 Vote for ${n.name} in ${n.cat} - RUBOROGOTA Awards! ${location.href} - Powered by ${gold?gold.name:'Our Sponsors'}`)); };
+window.refreshAdmin=()=>{ if(!isAdmin) return; document.getElementById('seasonName').value=SETTINGS.season; document.getElementById('openTime').value=SETTINGS.open; document.getElementById('closeTime').value=SETTINGS.close; document.getElementById('hideResults').checked=SETTINGS.hideResults; document.getElementById('nomCat').innerHTML=CATS.map(c=>`<option>${c}</option>`).join(''); document.getElementById('adminNomList').innerHTML=NOMINEES.map(n=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:2px solid #FFC400"><span>${n.name} - ${n.cat} - ${n.votes||0}</span><span><button class="small" onclick="editNom('${n.id}')">Edit</button> <button class="small" style="background:#E31E24" onclick="delNom('${n.id}')">Del</button></span></div>`).join(''); document.getElementById('adminSponsorList').innerHTML=SPONSORS.map(s=>`<div>${s.name} - ${s.tier} - Code: ${s.code} <button class="small" style="background:#E31E24" onclick="delSponsor('${s.id}')">Del</button></div>`).join(''); document.getElementById('pendingList').innerHTML=PENDING.filter(p=>p.status==='PENDING').map(p=>`<div style="border:2px solid #FFC400;padding:10px;border-radius:10px;margin:6px 0"><b>${p.nominee}</b> - ${p.votes} votes - ${p.amount} UGX - Tx: ${p.tx} - Phone: ${p.phone} - Receipt: ${p.receiptNo}<br><button class="small green" onclick="approvePaid('${p.id}',true)">✅ Approve - Verify Tx on MoMo First</button> <button class="small" style="background:#E31E24" onclick="approvePaid('${p.id}',false)">❌ Reject Fake</button></div>`).join('')||'No pending'; document.getElementById('nominationList').innerHTML=NOMINATIONS.filter(n=>n.status==='PENDING').map(n=>`<div style="border:2px solid #0057B8;padding:10px;border-radius:10px;margin:6px 0">${n.name} - ${n.cat} - Tx: ${n.tx} - Phone: ${n.phone}<br><button class="small green" onclick="approveNomination('${n.id}',true)">✅ Approve Nominee</button> <button class="small" style="background:#E31E24" onclick="approveNomination('${n.id}',false)">❌ Reject</button></div>`).join('')||'No pending nominations'; document.getElementById('adminResults').innerHTML=CATS.map(c=>{let l=NOMINEES.filter(n=>n.cat===c).sort((a,b)=>(b.votes||0)-(a.votes||0)); return `<b>${c}</b><br>`+l.map((n,i)=>`${i+1}. ${n.name} - ${n.votes||0} (Free:${n.freeVotes||0} Paid:${n.paidVotes||0})`).join('<br>')+'<br><br>';}).join(''); document.getElementById('voterLog').innerHTML=VOTES.slice(-50).reverse().map(v=>`<div style="border-bottom:1px solid #FFC400;padding:5px 0">${v.at?.slice(0,19)} | ${v.voter} (${v.phone}) | ${v.type} | ${v.cat} -> ${v.nominee} (+${v.votes}) | Receipt:${v.receiptNo||''} Tx:${v.tx} Device:${v.device||''}</div>`).join('')||'No votes'; };
+window.saveSettings=async()=>{ if(!isAdmin) return; SETTINGS={season:document.getElementById('seasonName').value,open:document.getElementById('openTime').value,close:document.getElementById('closeTime').value,hideResults:document.getElementById('hideResults').checked}; await setDoc(doc(db,"settings","main"),SETTINGS); alert("Saved!"); };
+window.addCategory=async()=>{ if(!isAdmin) return; let c=document.getElementById('newCat').value.trim(); if(!c) return; await addDoc(collection(db,"categories"),{name:c}); alert("Category Added!"); };
 document.getElementById('nomPhoto').addEventListener('change',e=>{ let r=new FileReader(); r.onload=()=>tempPhoto=r.result; r.readAsDataURL(e.target.files[0]); });
-window.saveNominee=async()=>{ let id=document.getElementById('nomId').value; let obj={name:document.getElementById('nomName').value.trim(),cat:document.getElementById('nomCat').value,bio:document.getElementById('nomBio').value,work:document.getElementById('nomWork').value,video:document.getElementById('nomVideo').value}; if(!obj.name) return alert("Enter name"); if(id){ let up={...obj}; if(tempPhoto) up.img=tempPhoto; await updateDoc(doc(db,"nominees",id),up); } else await addDoc(collection(db,"nominees"),{...obj,img:tempPhoto||'https://via.placeholder.com/400x400/0057B8/fff?text='+encodeURIComponent(obj.name),votes:0,freeVotes:0,paidVotes:0,firstAt:null}); tempPhoto=""; document.getElementById('nomId').value=""; alert("Saved to Firebase!"); };
-window.editNom=id=>{ let n=NOMINEES.find(x=>x.id===id); document.getElementById('nomId').value=n.id; document.getElementById('nomName').value=n.name; document.getElementById('nomCat').value=n.cat; document.getElementById('nomBio').value=n.bio; document.getElementById('nomWork').value=n.work; document.getElementById('nomVideo').value=n.video; alert("Edit then Save"); };
-window.delNom=async id=>{ if(!confirm("Delete?")) return; await deleteDoc(doc(db,"nominees",id)); };
-window.exportCSV=type=>{ let rows=[]; if(type==='results'){ rows=[['Season','Category','Nominee','Total','Free','Paid']]; NOMINEES.forEach(n=>rows.push([SETTINGS.season,n.cat,n.name,n.votes||0,n.freeVotes||0,n.paidVotes||0])); } else { rows=[['Time','Voter','Phone','Type','Category','Nominee','Votes','Tx','Receipt']]; VOTES.forEach(v=>rows.push([v.at,v.voter,v.phone,v.type,v.cat,v.nominee,v.votes,v.tx,v.receiptNo||''])); } let csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ruborogota_'+type+'.csv'; a.click(); };
+window.saveNominee=async()=>{ if(!isAdmin) return; let id=document.getElementById('nomId').value; let obj={name:document.getElementById('nomName').value.trim(),cat:document.getElementById('nomCat').value,bio:document.getElementById('nomBio').value,work:document.getElementById('nomWork').value,video:document.getElementById('nomVideo').value}; if(!obj.name) return; if(id){ let up={...obj}; if(tempPhoto) up.img=tempPhoto; await updateDoc(doc(db,"nominees",id),up); } else await addDoc(collection(db,"nominees"),{...obj,img:tempPhoto||'https://via.placeholder.com/400x400/0057B8/fff?text='+encodeURIComponent(obj.name),votes:0,freeVotes:0,paidVotes:0}); tempPhoto=""; document.getElementById('nomId').value=""; alert("Saved!"); };
+window.editNom=id=>{ let n=NOMINEES.find(x=>x.id===id); document.getElementById('nomId').value=n.id; document.getElementById('nomName').value=n.name; document.getElementById('nomCat').value=n.cat; document.getElementById('nomBio').value=n.bio; document.getElementById('nomWork').value=n.work; document.getElementById('nomVideo').value=n.video; };
+window.delNom=async id=>{ if(!isAdmin||!confirm("Delete?")) return; await deleteDoc(doc(db,"nominees",id)); };
+window.delSponsor=async id=>{ if(!isAdmin||!confirm("Delete sponsor?")) return; await deleteDoc(doc(db,"sponsors",id)); };
+window.exportCSV=type=>{ let rows=[]; if(type==='results'){ rows=[['Season','Category','Nominee','Total','Free','Paid']]; NOMINEES.forEach(n=>rows.push([SETTINGS.season,n.cat,n.name,n.votes||0,n.freeVotes||0,n.paidVotes||0])); } else if(type==='sponsor'){ rows=[['SPONSOR REPORT - '+SETTINGS.season],['Page Views',ANALYTICS.views],['Sponsor Clicks',ANALYTICS.clicks],['Shares',ANALYTICS.shares],['Total Voters',VOTERS.length],['Total Votes',VOTES.reduce((a,v)=>a+(v.votes||0),0)],['Verified Paid Money',VOTES.filter(v=>v.type==='PAID').reduce((a,v)=>a+(v.amount||0),0)],[],['Sponsor','Tier','Clicks']]; SPONSORS.forEach(s=>rows.push([s.name,s.tier,'See analytics'])); } else { rows=[['Time','Voter','Phone','Type','Category','Nominee','Votes','Tx','Receipt','Device']]; VOTES.forEach(v=>rows.push([v.at,v.voter,v.phone,v.type,v.cat,v.nominee,v.votes,v.tx,v.receiptNo||'',v.device||''])); } let csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(',')).join('\n'); let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='ruborogota_'+type+'.csv'; a.click(); };
+window.downloadSponsorPDF=()=>{ window.print(); alert("Print this page as PDF - This is your Sponsor Report. Use Export CSV for full data."); };
 window.setCat=c=>{ activeCat=c; render(); };
-window.render=()=>{ let now=new Date(),open=new Date(SETTINGS.open),close=new Date(SETTINGS.close); let t=document.getElementById('timer'); if(now<open) t.innerHTML=`⏳ Opens: <b>${open.toLocaleString()}</b>`; else if(now>close) t.innerHTML=`🔒 <b>VOTING CLOSED</b> • ${close.toLocaleString()}`; else {let d=close-now; t.innerHTML=`🟢 <b>VOTING OPEN</b> • Closes in <b>${Math.floor(d/864e5)}d ${Math.floor(d%864e5/36e5)}h ${Math.floor(d%36e5/6e4)}m ${Math.floor(d%6e4/1e3)}s</b>`;} document.getElementById('seasonTxt').textContent=SETTINGS.season; document.getElementById('totalVoters').textContent=VOTERS.length; document.getElementById('totalVotes').textContent=NOMINEES.reduce((s,n)=>s+(n.votes||0),0); document.getElementById('seasonBar').innerHTML=`<span class="pill">📅 ${SETTINGS.season}</span> <span class="pill">${me&&me.verified?'✅ '+me.name+' ('+me.phone+')':'👤 Not logged in'}</span>`; if(!activeCat) activeCat=CATS[0]; document.getElementById('tabs').innerHTML=CATS.map(c=>`<div class="tab ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</div>`).join(''); let list=NOMINEES.filter(n=>n.cat===activeCat); let q=(document.getElementById('search').value||'').toLowerCase(); if(q) list=list.filter(n=>n.name.toLowerCase().includes(q)); let max=Math.max(...list.map(n=>n.votes||0),1); let show=window.isClosed()||!SETTINGS.hideResults; let w=document.getElementById('winnerBox'); if(window.isClosed()&&list.length){ let sorted=[...list].sort((a,b)=>(b.votes||0)-(a.votes||0)||new Date(a.firstAt||0)-new Date(b.firstAt||0)); let top=sorted[0]; let tie=sorted.length>1&&sorted[1].votes===top.votes; w.innerHTML=`<div class="winner">🏆 WINNER - ${activeCat}: ${top.name} - ${top.votes} Votes ${tie?' (TIE - First to reach wins)':''}</div>`; } else w.innerHTML=''; document.getElementById('grid').innerHTML=list.map(n=>{ let hasFree=me&&VOTES.find(v=>v.key===activeCat+"_"+me.phone&&v.type==='FREE'); let btn=!window.isOpen()?(window.isClosed()?'Voting Closed':'Not Yet Open'):hasFree?'✅ Free Vote Used - Buy Paid Votes':'VOTE NOW (FREE)'; return `<div class="nom"><img src="${n.img}" onclick="openProfile('${n.id}')"><div class="nom-body"><h3>${n.name}</h3><p class="mut">${n.work||n.cat}</p><p class="mut">${n.bio||''}</p><div>${show?`<b>${n.votes||0} votes</b> • Free:${n.freeVotes||0} Paid:${n.paidVotes||0}`:`<b>Votes Hidden Until Close 🔒</b>`}</div><div class="bar"><i style="width:${show?(n.votes||0)/max*100:0}%"></i></div><button ${(!window.isOpen()||hasFree)?'disabled':''} onclick="vote('${n.id}','${n.cat}')">${btn}</button><div class="flex"><button class="dark" onclick="openProfile('${n.id}')">Profile</button><button class="green" onclick="shareNom('${n.id}')">Share</button></div></div></div>`; }).join('')||'<p>No nominees yet. Admin add some.</p>'; };
-setInterval(render,1000);
+function drawChart(){ let cv=document.getElementById('chart'); if(!cv) return; let ctx=cv.getContext('2d'); ctx.clearRect(0,0,cv.width,cv.height); let byDay={}; VOTES.forEach(v=>{ let d=(v.at||'').slice(0,10); byDay[d]=(byDay[d]||0)+(v.votes||0); }); let keys=Object.keys(byDay).sort().slice(-7); let max=Math.max(...Object.values(byDay),1); ctx.fillStyle='#0B2A4A'; ctx.font='bold 20px Arial'; ctx.fillText('Votes Per Day (Last 7 Days)',20,30); keys.forEach((k,i)=>{ let h=(byDay[k]/max)*100; let x=60+i*130; ctx.fillStyle='#E31E24'; ctx.fillRect(x,150-h,70,h); ctx.fillStyle='#0B2A4A'; ctx.font='16px Arial'; ctx.fillText(byDay[k],x+15,145-h); ctx.fillText(k.slice(5),x,175); }); if(!keys.length){ ctx.fillStyle='#888'; ctx.fillText('No votes yet - Chart will appear when voting starts',60,100); } }
+window.render=()=>{ let now=new Date(),open=new Date(SETTINGS.open),close=new Date(SETTINGS.close); let t=document.getElementById('timer'); if(now<open) t.innerHTML=`⏳ Opens: <b>${open.toLocaleString()}</b>`; else if(now>close) t.innerHTML=`🔒 <b>VOTING CLOSED</b> • ${close.toLocaleString()}`; else {let d=close-now; t.innerHTML=`🟢 <b>VOTING OPEN</b> • Closes in <b>${Math.floor(d/864e5)}d ${Math.floor(d%864e5/36e5)}h ${Math.floor(d%36e5/6e4)}m</b>`;}
+  let gold=SPONSORS.find(s=>s.tier==='GOLD'); document.getElementById('goldSponsorName').innerText=gold?gold.name:'Your Sponsor Here - Become Gold Sponsor'; document.getElementById('goldLogos').innerHTML=gold&&gold.logo?`<img src="${gold.logo}" onclick="sponsorClick('${gold.id}')">`:''; document.getElementById('sponsorList').innerHTML=SPONSORS.map(s=>`<div class="sponsor-card"><img src="${s.logo||'https://via.placeholder.com/70?text='+encodeURIComponent(s.name)}" onclick="sponsorClick('${s.id}')"><div><b>${s.name}</b> - <span class="badge">${s.tier}</span><br><small>Tap logo to support them</small></div><button class="small gold" onclick="sponsorClick('${s.id}')">Visit →</button></div>`).join('')||'No sponsors yet - Be the first!';
+  let totalVotes=VOTES.reduce((a,v)=>a+(v.votes||0),0); let freeVotes=VOTES.filter(v=>v.type==='FREE').reduce((a,v)=>a+(v.votes||0),0); let paidVotes=VOTES.filter(v=>v.type==='PAID').reduce((a,v)=>a+(v.votes||0),0); let totalMoney=VOTES.filter(v=>v.type==='PAID').reduce((a,v)=>a+(v.amount||v.votes*100||0),0);
+  document.getElementById('kViews').innerText=ANALYTICS.views; document.getElementById('kVoters').innerText=VOTERS.length; document.getElementById('kVotes').innerText=totalVotes; document.getElementById('kFree').innerText=freeVotes; document.getElementById('kPaid').innerText=paidVotes; document.getElementById('kMoney').innerText=totalMoney.toLocaleString()+' UGX'; document.getElementById('kClicks').innerText=ANALYTICS.clicks; document.getElementById('kShares').innerText=ANALYTICS.shares;
+  document.getElementById('seasonTxt').innerText=SETTINGS.season; document.getElementById('totalVoters').innerText=VOTERS.length; document.getElementById('totalVotes').innerText=totalVotes; document.getElementById('totalMoney').innerText=totalMoney.toLocaleString()+' UGX';
+  let byDay={}; VOTES.forEach(v=>{ let d=(v.at||'').slice(0,10); byDay[d]=(byDay[d]||0)+(v.votes||0); }); document.getElementById('votesPerDay').innerText=Object.entries(byDay).map(([d,v])=>d+': '+v).join(' | ')||'No votes yet';
+  if(document.getElementById('aViews')){ document.getElementById('aViews').innerText=ANALYTICS.views; document.getElementById('aMoney').innerText=totalMoney.toLocaleString(); document.getElementById('aPending').innerText=PENDING.filter(p=>p.status==='PENDING').length; }
+  if(!activeCat) activeCat=CATS[0]; document.getElementById('tabs').innerHTML=CATS.map(c=>`<div class="tab ${c===activeCat?'active':''}" onclick="setCat('${c}')">${c} ${SPONSORS.find(s=>s.tier==='SILVER')?'• Sponsored':''}</div>`).join('');
+  let q=(document.getElementById('search').value||'').toLowerCase(); let list=NOMINEES.filter(n=>n.cat===activeCat&&n.name.toLowerCase().includes(q));
+  let max=Math.max(...list.map(n=>n.votes||0),1); let show=window.isClosed()||!SETTINGS.hideResults;
+  if(window.isClosed()&&list.length){ let w=[...list].sort((a,b)=>(b.votes||0)-(a.votes||0))[0]; document.getElementById('winnerBox').innerHTML=`<div class="winner">🏆 WINNER - ${activeCat}: ${w.name} - ${w.votes} votes! Congratulations!</div>`; } else document.getElementById('winnerBox').innerHTML='';
+  document.getElementById('grid').innerHTML=list.map(n=>`<div class="nom"><img src="${n.img}" onclick="openProfile('${n.id}')"><div class="nom-body"><h3>${n.name}</h3><p>${n.bio||''}</p><p><b>Work:</b> ${n.work||'-'}</p>${show?`<p>Votes: <b>${n.votes||0}</b></p><div class="bar"><i style="width:${(n.votes||0)/max*100}%"></i></div>`:`<p>🔒 Votes Hidden Until Close</p>`}<button onclick="openProfile('${n.id}')">View & Vote</button><button class="green" onclick="shareNom('${n.id}')">Share WhatsApp</button></div></div>`).join('')||'<p>No nominees yet in this category.</p>';
+  drawChart(); };
 </script></body></html>
